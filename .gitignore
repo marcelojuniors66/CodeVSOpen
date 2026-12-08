@@ -7,3 +7,7 @@
 /node_modules
 /port/results/raw
 /result
+
+# Windows: iniciar.bat
+/.ferramentas/
+/dist/

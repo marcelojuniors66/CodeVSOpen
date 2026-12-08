@@ -2,10 +2,11 @@
   <img src="port/assets/icon.png" alt="" width="128" height="128">
 </p>
 
-<h1 align="center">VSRustium</h1>
+<h1 align="center">CodeVSOpen</h1>
 
 <p align="center">
-  VS Code, rebuilt in Rust.
+  VS Code, rebuilt in Rust — on Windows, with Claude Code built in.<br>
+  <sub>A fork of <a href="https://github.com/rokartur/vsrustium">VSRustium</a>.</sub>
 </p>
 
 <p align="center">
@@ -19,6 +20,39 @@
 </p>
 
 ![VSRustium with the VS Code source open, dark theme](port/assets/screenshot.png)
+
+> [!NOTE]
+> **This is CodeVSOpen, a community fork of [VSRustium](https://github.com/rokartur/vsrustium) by [Artur Rok](https://github.com/rokartur)** (Apache-2.0). It adds two things the upstream does not ship yet: **Windows builds** and **[Claude Code](https://code.claude.com/docs/en/vs-code) set up out of the box**. Everything below the fork section is the upstream README; all credit for the port goes to the upstream project. 🇧🇷 Em português: [LEIA-ME-WINDOWS.md](LEIA-ME-WINDOWS.md).
+
+## This fork: Windows + Claude Code
+
+[![Windows release](https://github.com/marcelojuniors66/codevsopen/actions/workflows/windows-release.yml/badge.svg?branch=windows-claude-code)](https://github.com/marcelojuniors66/codevsopen/actions/workflows/windows-release.yml)
+
+| | Upstream VSRustium | This fork |
+|---|---|---|
+| macOS, Linux | ✅ | ✅ (same code) |
+| Windows x64 | 🚧 in progress | 🧪 experimental build, packaged as a portable zip |
+| Claude Code | not included (AI features removed on purpose) | official `Anthropic.claude-code` extension installed from Open VSX, plus the `claude` CLI |
+
+**Status:** the Windows build is experimental. Upstream still tracks most Windows work as open (`port/ledger.md`, M24), so expect rough edges and please [open an issue](https://github.com/marcelojuniors66/codevsopen/issues) with what breaks.
+
+### Get it on Windows
+
+1. Clone or download this repository into a short path without spaces, such as `C:\dev\vsrustium`.
+2. Run `iniciar.bat`. The first run installs the toolchain with winget (Git, Rust, Node, Bun 1.4.5, jq, Python, Visual Studio Build Tools), builds VS Code 1.148.0 and the Rust app, packages it in `dist\` and installs Claude Code. It takes 40 to 90 minutes and about 25 GB; later runs open the editor directly.
+3. In the editor, click the Claude icon in the sidebar and sign in with a Claude Pro, Max, Team or Enterprise account (or a Console account).
+
+### What the fork changes
+
+- `port/tools/package-windows`: lays out `VSRustium-win32-<arch>` (`vsrustium.exe`, `bun.exe`, `bin\vsrustium.cmd`, `resources\app`) and zips it.
+- `port/tools/app-files.ts`: Windows paths, and pnpm links copied resolved so the folder is portable.
+- `native/crates/exthost`: finds `bun.exe` beside the executable on Windows.
+- `.github/workflows/windows-release.yml`: builds and packages on Windows runners and checks that the packaged CLI installs Claude Code.
+- `iniciar.bat` and `windows/compilar.sh`: one-click local build.
+
+Upstream fixes are merged regularly. Contributions that belong upstream should go to [rokartur/vsrustium](https://github.com/rokartur/vsrustium).
+
+---
 
 VS Code 1.148.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun. Same look, keyboard, mouse, settings and extension API, checked part by part against the upstream source. Not a fork: this repository holds the port only, and VS Code is a plain checkout of its release tag that the build reads and never edits.
 
