@@ -1,6 +1,6 @@
 {
-	"nameShort": "VSRustium",
-	"nameLong": "VSRustium",
+	"nameShort": "CodeVSOpen",
+	"nameLong": "CodeVSOpen",
 	"applicationName": "vsrustium",
 	"dataFolderName": ".vsrustium",
 	"darwinBundleIdentifier": "com.rokartur.vsrustium",

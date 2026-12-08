@@ -2,10 +2,11 @@
   <img src="port/assets/icon.png" alt="" width="128" height="128">
 </p>
 
-<h1 align="center">VSRustium</h1>
+<h1 align="center">CodeVSOpen</h1>
 
 <p align="center">
-  VS Code, rebuilt in Rust.
+  VS Code, rebuilt in Rust — on Windows, with Claude Code built in.<br>
+  <sub>A fork of <a href="https://github.com/rokartur/vsrustium">VSRustium</a>.</sub>
 </p>
 
 <p align="center">
@@ -21,7 +22,7 @@
 ![VSRustium with the VS Code source open, dark theme](port/assets/screenshot.png)
 
 > [!NOTE]
-> **This is `codevsopen`, a community fork of [VSRustium](https://github.com/rokartur/vsrustium) by [Artur Rok](https://github.com/rokartur)** (Apache-2.0). It adds two things the upstream does not ship yet: **Windows builds** and **[Claude Code](https://code.claude.com/docs/en/vs-code) set up out of the box**. Everything below the fork section is the upstream README; all credit for the port goes to the upstream project. 🇧🇷 Em português: [LEIA-ME-WINDOWS.md](LEIA-ME-WINDOWS.md).
+> **This is CodeVSOpen, a community fork of [VSRustium](https://github.com/rokartur/vsrustium) by [Artur Rok](https://github.com/rokartur)** (Apache-2.0). It adds two things the upstream does not ship yet: **Windows builds** and **[Claude Code](https://code.claude.com/docs/en/vs-code) set up out of the box**. Everything below the fork section is the upstream README; all credit for the port goes to the upstream project. 🇧🇷 Em português: [LEIA-ME-WINDOWS.md](LEIA-ME-WINDOWS.md).
 
 ## This fork: Windows + Claude Code
 

@@ -1,4 +1,4 @@
-# VSRustium para Windows + Claude Code (vsrustium1_0)
+# CodeVSOpen: VSRustium para Windows + Claude Code
 
 Fork do [VSRustium](https://github.com/rokartur/vsrustium) (VS Code 1.148.0 reescrito em Rust, Apache-2.0) com o
 que faltava para gerar e rodar a versao Windows, e o Claude Code instalado junto.

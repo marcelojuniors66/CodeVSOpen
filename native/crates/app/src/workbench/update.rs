@@ -82,7 +82,7 @@ impl Workbench {
         if self.update_title_bar_entry_visible() && self.setting("workbench.activityBar.location") == "top" {
             return None;
         }
-        let name = crate::product::get("nameShort").as_str().unwrap_or("VSRustium");
+        let name = crate::product::get("nameShort").as_str().unwrap_or("CodeVSOpen");
         match &self.update_state {
             State::AvailableForDownload { .. } | State::Downloaded { .. } | State::Ready { .. } => Some((Badge::Number(1), format!("New {name} update available."))),
             State::CheckingForUpdates { .. } => Some((Badge::Progress, format!("Checking for {name} updates..."))),
@@ -201,7 +201,7 @@ mod tests {
         let (workbench, cx) = workbench(cx);
         let update = Update { version: "bbbb".into(), product_version: "1.148.0".into(), timestamp: 2, url: "https://example.com/a.zip".into(), sha256hash: "ab".repeat(32) };
         workbench.update_in(cx, |workbench, window, cx| {
-            let name = crate::product::get("nameShort").as_str().unwrap_or("VSRustium");
+            let name = crate::product::get("nameShort").as_str().unwrap_or("CodeVSOpen");
             let steps = [
                 (State::Idle { error: None, not_available: false }, "Check for Updates...", None),
                 (State::CheckingForUpdates { explicit: true }, "Checking for Updates... (disabled)", Some((Badge::Progress, format!("Checking for {name} updates...")))),
