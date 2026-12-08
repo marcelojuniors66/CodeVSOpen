@@ -1,3 +1,4 @@
+// Modified for CodeVSOpen (fork of VSRustium); see NOTICE.txt and git history for the changes.
 //! platform/product: product.json of the VS Code tree with the port's overlay (port/product.json) over it, or the app
 //! bundle's product.json (package-app merged the overlay into it), read once at startup, with package.json's version
 //! when product.json has none (product.ts). Before `load` (tests, early startup) the overlay alone answers.

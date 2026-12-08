@@ -1,3 +1,4 @@
+// Modified for CodeVSOpen (fork of VSRustium); see NOTICE.txt and git history for the changes.
 // The files a VSRustium build loads at runtime: the native binary, the extension host bundle and the built-in
 // extensions with every package they resolve, transitively. Shared by port/tools/telemetry-source-check and the
 // app packaging (port/tools/package-app), so the check covers exactly what ships.

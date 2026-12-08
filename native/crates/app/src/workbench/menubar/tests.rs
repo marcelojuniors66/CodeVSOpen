@@ -1,3 +1,4 @@
+// Modified for CodeVSOpen (fork of VSRustium); see NOTICE.txt and git history for the changes.
 use std::path::Path;
 
 use exthost::scan::scan_extension;
