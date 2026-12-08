@@ -10,6 +10,7 @@ import { inertPackages, packageDirs, portBuiltins, shippedBuiltins } from './shi
 import { vscodeSrc } from './vscode-src.ts';
 
 const root = join(import.meta.dir, '../..');
+const isWindows = process.platform === 'win32';
 
 // A latest build is a VS Code stable build, quality `stable`; a pre-release is an Insiders build: quality `insider` and
 // version `<VERSION>-insider`, as gulpfile.vscode.ts writes them. `commit` and `date` identify the build to the update
@@ -43,7 +44,8 @@ export async function copyAppFiles(app: string, extensionsDir: string, platform:
 	// built-in or the host needs is linked from its node_modules folder to that entry.
 	const copiedEntries = new Map<string, string>();
 	const visited = new Set<string>();
-	const copyPackage = (realPath: string) => {
+	const copyPackage = (found: string) => {
+		const realPath = slash(found);
 		const marker = '/node_modules/.pnpm/';
 		const at = realPath.indexOf(marker);
 		if (at < 0) {
@@ -57,7 +59,8 @@ export async function copyAppFiles(app: string, extensionsDir: string, platform:
 			const otherPlatform = new RegExp(`/@vscode/ripgrep-universal/bin/(?!${platform}-${arch}(/|$))`);
 			// build/.moduleignore: of a native module's build only build/Release/*.node ships, not node-gyp's object files.
 			const gypIntermediates = /\/build\/Release\/(obj\.target|\.deps)(\/|$)/;
-			cpSync(source, join(app, 'node_modules/.pnpm', entryId), { recursive: true, verbatimSymlinks: true, filter: source => !otherPlatform.test(source) && !gypIntermediates.test(source) });
+			// Windows: pnpm's links are junctions to absolute paths of the build tree, so the entry is copied with them resolved.
+			cpSync(source, join(app, 'node_modules/.pnpm', entryId), { recursive: true, ...(isWindows ? { dereference: true } : { verbatimSymlinks: true }), filter: source => !otherPlatform.test(slash(source)) && !gypIntermediates.test(slash(source)) });
 		}
 		return join(app, 'node_modules/.pnpm', realPath.slice(at + marker.length));
 	};
@@ -97,7 +100,7 @@ export async function copyAppFiles(app: string, extensionsDir: string, platform:
 	const skipped = /(^|\/)(src|test|tests|node_modules|\.vscode)(\/|$)|\.(ts|map)$/;
 	for (const extension of shippedBuiltins(extensionsDir)) {
 		const target = join(app, 'extensions', basename(extension));
-		cpSync(extension, target, { recursive: true, filter: source => !skipped.test(relative(extension, source)) });
+		cpSync(extension, target, { recursive: true, filter: source => !skipped.test(slash(relative(extension, source))) });
 		for (const dir of packageDirs(target)) {
 			linkLoadedDependencies(join(extension, dir), join(target, dir));
 		}
@@ -139,7 +142,8 @@ export async function copyAppFiles(app: string, extensionsDir: string, platform:
 	cpSync(join(root, 'NOTICE.txt'), join(app, 'NOTICE.txt'));
 
 	// A pnpm entry links its dev and peer dependencies too; the ones not copied would dangle.
-	const dangling = (await Bun.$`find ${app} -type l ${['!', '-exec', 'test', '-e', '{}', ';', '-print', '-delete']}`.text()).split('\n').filter(Boolean);
+	// Windows copies every link resolved (link() and copyPackage), so there is none to dangle.
+	const dangling = isWindows ? [] : (await Bun.$`find ${app} -type l ${['!', '-exec', 'test', '-e', '{}', ';', '-print', '-delete']}`.text()).split('\n').filter(Boolean);
 	console.log(`removed ${dangling.length} links to packages that are not shipped`);
 	return copiedEntries;
 }
@@ -227,5 +231,16 @@ function resolvePackage(name: string, from: string): string | undefined {
 
 function link(target: string, at: string) {
 	mkdirSync(dirname(at), { recursive: true });
+	// Windows: a relative directory link needs Developer Mode and a junction keeps the build tree's absolute path, so
+	// the package is copied; the folder then unzips anywhere.
+	if (isWindows) {
+		cpSync(target, at, { recursive: true, dereference: true });
+		return;
+	}
 	symlinkSync(relative(dirname(at), target), at);
+}
+
+// package-windows: paths with forward slashes, for the markers and filters above.
+function slash(path: string) {
+	return isWindows ? path.replaceAll('\\', '/') : path;
 }
