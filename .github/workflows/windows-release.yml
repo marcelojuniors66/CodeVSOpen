@@ -6,6 +6,8 @@ name: Windows release
 on:
   push:
     branches: [windows-claude-code]
+    # A tag codevsopen-v<version> also publishes the zip as a GitHub release (pre-release when it ends in -insider).
+    tags: ['codevsopen-v*']
   workflow_dispatch:
     inputs:
       arm64:
@@ -52,3 +54,21 @@ jobs:
           name: VSRustium-win32-${{ matrix.arch }}
           path: native/target/VSRustium-*-win32-${{ matrix.arch }}.zip
           if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/codevsopen-v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir artifacts
+          mkdir dist && find artifacts -name '*.zip' -exec mv {} dist/ \;
+          prerelease=""
+          if [[ "$TAG" == *-insider ]]; then prerelease="--prerelease"; fi
+          gh release create "$TAG" dist/*.zip --repo "$GITHUB_REPOSITORY" --title "CodeVSOpen ${TAG#codevsopen-v} for Windows" $prerelease --notes "Portable Windows build of CodeVSOpen (VSRustium fork) with Claude Code. Unzip, run vsrustium.exe, then install Claude Code: bin\\vsrustium.cmd --install-extension Anthropic.claude-code. Experimental: see README."
