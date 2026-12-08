@@ -1,3 +1,11 @@
+CodeVSOpen
+Copyright (c) 2026 - present the CodeVSOpen contributors
+
+CodeVSOpen is a modified version of VSRustium (https://github.com/rokartur/vsrustium), redistributed under the
+Apache License, Version 2.0. It adds Windows packaging and build scripts and installs Claude Code; files changed from
+VSRustium carry a "Modified for CodeVSOpen" line, and every change is in the git history. CodeVSOpen is not affiliated
+with or endorsed by the VSRustium author or Microsoft. The notices of VSRustium follow unchanged.
+
 VSRustium
 Copyright (c) 2026 - present Artur Rok
 

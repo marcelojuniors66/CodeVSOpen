@@ -1,3 +1,4 @@
+// Modified for CodeVSOpen (fork of VSRustium); see NOTICE.txt and git history for the changes.
 //! gettingStartedContent.ts and gettingStartedService.ts: the built-in walkthroughs and start entries, extension
 //! `contributes.walkthroughs`, step progress (`memento/gettingStartedService`), walkthrough metadata and the
 //! completion events that mark steps done.

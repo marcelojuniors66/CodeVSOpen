@@ -1,3 +1,4 @@
+// Modified for CodeVSOpen (fork of VSRustium); see NOTICE.txt and git history for the changes.
 //! Parent side of the extension host connection: starts the host process on Bun or Node,
 //! speaks `PersistentProtocol` over a Unix socket (a named pipe on Windows), and runs the Ready / init data / Initialized handshake.
 

@@ -1,3 +1,4 @@
+# Modified for CodeVSOpen (fork of VSRustium); see NOTICE.txt and git history for the changes.
 name: Setup
 description: Toolchains, VS Code 1.148.0 in upstream/ (installed, compiled, built-in extensions fetched) and the extension host bundle, as the Studio's reference checkout has them.
 inputs:

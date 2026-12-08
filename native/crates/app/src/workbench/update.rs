@@ -1,3 +1,4 @@
+// Modified for CodeVSOpen (fork of VSRustium); see NOTICE.txt and git history for the changes.
 //! workbench/contrib/update (update.ts `UpdateContribution` and `ProductContribution`, update.contribution.ts) over
 //! the app's update service (`crate::update`): the update commands, the Manage menu's update items (menus.rs, group
 //! `7_update`) and badge, "There are currently no updates available." after an explicit check, and the release

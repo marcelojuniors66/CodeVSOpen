@@ -1,3 +1,4 @@
+// Modified for CodeVSOpen (fork of VSRustium); see NOTICE.txt and git history for the changes.
 //! Main-thread side of one extension host session: init data, the startup calls the
 //! workbench's MainThread* actors make, and a dispatcher for requests from the host.
 
