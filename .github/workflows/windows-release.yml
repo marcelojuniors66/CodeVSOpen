@@ -2,8 +2,10 @@ name: Windows release
 
 # Builds, packages (port/tools/package-windows) and uploads VSRustium for Windows x64 and arm64, then checks on the
 # runner that the packaged CLI starts and installs Claude Code (Anthropic.claude-code) from Open VSX.
-# Run by hand: Actions > Windows release > Run workflow, or `gh workflow run windows-release.yml`.
+# Runs on every push to the windows-claude-code branch, or by hand: Actions > Windows release > Run workflow.
 on:
+  push:
+    branches: [windows-claude-code]
   workflow_dispatch:
     inputs:
       arm64:
