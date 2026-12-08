@@ -51,6 +51,10 @@ log "5/7 App em Rust (primeira vez 15 a 30 min)"
 (cd native && cargo build --release -p app --locked)
 
 log "6/7 Pacote"
+# app-files.ts grava o commit no product.json: uma pasta vinda de zip, sem .git, ganha um repositorio local.
+if [[ ! -d .git ]]; then
+  git init -q && git add -A && git -c user.name=local -c user.email=local@localhost commit -qm "build local"
+fi
 bun port/tools/package-windows
 rm -rf dist
 mkdir -p dist
