@@ -38,6 +38,10 @@
 
 ### Get it on Windows
 
+**Ready-made build:** download `VSRustium-*-win32-x64.zip` from [Releases](https://github.com/marcelojuniors66/CodeVSOpen/releases), unzip it, run `vsrustium.exe`, and add Claude Code with `bin\vsrustium.cmd --install-extension Anthropic.claude-code`.
+
+**Build it yourself:**
+
 1. Clone or download this repository into a short path without spaces, such as `C:\dev\vsrustium`.
 2. Run `iniciar.bat`. The first run installs the toolchain with winget (Git, Rust, Node, Bun 1.4.5, jq, Python, Visual Studio Build Tools), builds VS Code 1.148.0 and the Rust app, packages it in `dist\` and installs Claude Code. It takes 40 to 90 minutes and about 25 GB; later runs open the editor directly.
 3. In the editor, click the Claude icon in the sidebar and sign in with a Claude Pro, Max, Team or Enterprise account (or a Console account).
