@@ -49,11 +49,18 @@ goto :eof
 :vstools
 set "VSW=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 if not exist "%VSW%" goto vsinstall
-"%VSW%" -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath | findstr /r "." >nul
+"%VSW%" -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre -property installationPath | findstr /r "." >nul
 if not errorlevel 1 goto :eof
+set "VSPATH="
+"%VSW%" -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath > "%TEMP%\vsr-vspath.txt"
+set /p VSPATH=<"%TEMP%\vsr-vspath.txt"
+if not defined VSPATH goto vsinstall
+echo Adicionando as bibliotecas Spectre do C++ que o VS Code exige...
+"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\setup.exe" modify --installPath "%VSPATH%" --add Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre --passive --norestart
+goto :eof
 :vsinstall
 echo Instalando Visual Studio Build Tools com C++. Demora uns 15 minutos...
-winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended" --accept-source-agreements --accept-package-agreements
+winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre --includeRecommended" --accept-source-agreements --accept-package-agreements
 goto :eof
 
 :bun

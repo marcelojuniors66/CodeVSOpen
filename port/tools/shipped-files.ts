@@ -35,7 +35,10 @@ export function packageDirs(extension: string) {
 export function portBuiltins(target: string): string[] {
 	const root = join(import.meta.dir, '../..');
 	const fetched = join(root, `native/target/builtInExtensions-${target}`);
-	const fetch = Bun.spawnSync([join(root, 'port/tools/fetch-builtin-extensions'), fetched, target], { stdout: 'inherit', stderr: 'inherit' });
+	const script = join(root, 'port/tools/fetch-builtin-extensions');
+	// Windows runs no shebang: the bash script goes through Git Bash's bash (package-windows).
+	const command = process.platform === 'win32' ? ['bash', script] : [script];
+	const fetch = Bun.spawnSync([...command, fetched, target], { stdout: 'inherit', stderr: 'inherit' });
 	if (!fetch.success) {
 		throw new Error(`port/tools/fetch-builtin-extensions exited ${fetch.exitCode}`);
 	}
